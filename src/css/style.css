@@ -736,7 +736,9 @@ html main .uc > a { align-self: end; justify-self: start; font-weight: 700; colo
 .w3 { width: 330vw; height: 58%; fill: #5E0F1A; animation: swell 4.5s ease-in-out -1s infinite alternate; }
 @keyframes swell { from { transform: scaleY(.8); } to { transform: scaleY(1.12); } }
 @media (min-width: 900px) { .waves { height: 13rem; } }
-@media (prefers-reduced-motion: reduce) { .wave { animation: none; } }
+/* With Reduce Motion on, keep the waves moving but slower and shallower */
+@keyframes swell-soft { from { transform: scaleY(.92); } to { transform: scaleY(1.05); } }
+@media (prefers-reduced-motion: reduce) { .w1 { animation: swell-soft 14s ease-in-out infinite alternate; } .w2 { animation: swell-soft 11s ease-in-out -4s infinite alternate; } .w3 { animation: swell-soft 9s ease-in-out -2s infinite alternate; } }
 .uc-list.is-moving { scroll-snap-type: none; }
 
 /* Keep hero content clear of the waves */

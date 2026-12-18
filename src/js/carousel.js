@@ -4,7 +4,6 @@
 (() => {
   const list = document.querySelector(".uc-list");
   if (!list) return;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const originals = Array.from(list.querySelectorAll(".uc"));
 
   originals.forEach((card) => {
@@ -38,7 +37,7 @@
       pos = nudge.from + (nudge.to - nudge.from) * e;
       list.scrollLeft = pos;
       if (p >= 1) { nudge = null; wrap(); list.scrollLeft = pos; nextAt = now + HOLD; }
-    } else if (!paused && visible && !reduce.matches && !document.hidden && now >= nextAt) {
+    } else if (!paused && visible && !document.hidden && now >= nextAt) {
       startMove(1, now);
     }
     requestAnimationFrame(frame);
@@ -48,7 +47,6 @@
   document.querySelectorAll(".uc-btn").forEach((b) =>
     b.addEventListener("click", () => {
       const dir = Number(b.dataset.dir);
-      if (reduce.matches) { sync(); pos += cardStep() * dir; wrap(); list.scrollLeft = pos; return; }
       startMove(dir, performance.now());
     })
   );

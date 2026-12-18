@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{siteUrl}}{{path}}">
+<meta name="theme-color" content="#0B0B0F">
+{{robots}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GlauxSec">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{siteUrl}}{{path}}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<noscript><link rel="stylesheet" href="/css/nojs.css"></noscript>
+<script src="/js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{header}}
+<main id="main">
+{{content}}
+</main>
+{{footer}}
+<div class="cookie" id="cookie-banner" role="region" aria-label="Cookies" hidden>
+  <div class="container cookie-in">
+    <p>We use cookies to keep the site working and, if you allow it, to see how it is used. See our <a href="/privacy">privacy policy</a>.</p>
+    <div class="cookie-btns">
+      <button type="button" class="cookie-btn" data-consent="rejected">Reject all</button>
+      <button type="button" class="cookie-btn" data-consent="necessary">Necessary only</button>
+      <button type="button" class="cookie-btn cookie-all" data-consent="all">Accept all</button>
+    </div>
+  </div>
+</div>
+{{scripts}}
+<script src="/js/cookie.js" defer></script>
+</body>
+</html>

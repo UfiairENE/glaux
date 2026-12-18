@@ -1,0 +1,6 @@
+# TODO: confirm this mailbox exists and is monitored. Replace [SECURITY CONTACT EMAIL].
+Contact: mailto:security@glauxsec.com
+# TODO: renew this date at least once a year. The format is ISO 8601.
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://glauxsec.com/.well-known/security.txt

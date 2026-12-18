@@ -1,0 +1,10 @@
+/* Loaded only when JavaScript is off: keep the menu open and hide the toggle. */
+.nav-toggle { display: none; }
+.site-nav { position: static; display: block; padding: 0 0 1rem; border: 0; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+.site-nav li a:not(.btn) { border: 0; padding: .5rem 0; }
+.nav-cta-mobile { display: none; }
+.talk-desktop { display: inline-flex; }
+.bar { flex-wrap: wrap; }
+.site-header { position: static; }
+.js-only { display: none; }

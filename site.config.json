@@ -1,0 +1,11 @@
+{
+  "name": "GlauxSec",
+  "tagline": "Silent security for apps and agents",
+  "siteUrl": "https://glauxsec.com",
+  "email": "contact@glauxsec.com",
+  "linkedin": "https://www.linkedin.com/company/glauxsec",
+  "github": "https://github.com/glauxsec",
+  "todo": [
+    "linkedin"
+  ]
+}

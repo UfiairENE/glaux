@@ -72,12 +72,20 @@
   const pause = () => { paused = true; };
   const resume = () => { sync(); paused = false; nextAt = performance.now() + HOLD; };
   const section = list.closest("section");
-  section.addEventListener("mouseenter", pause);
-  section.addEventListener("mouseleave", resume);
-  section.addEventListener("focusin", pause);
+  // Mouse hover pauses. Touch never uses hover: a tap fires fake mouse events that would leave it stuck.
+  section.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") pause(); });
+  section.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") resume(); });
+  // Keyboard focus pauses. A tapped or clicked arrow keeps focus, so only :focus-visible counts.
+  section.addEventListener("focusin", (e) => { if (e.target.matches(":focus-visible")) pause(); });
   section.addEventListener("focusout", resume);
   let touchTimer = 0;
-  list.addEventListener("touchstart", () => { touching = true; clearTimeout(touchTimer); pause(); }, { passive: true });
-  list.addEventListener("touchend", () => { touching = false; clearTimeout(settleTimer); settleTimer = setTimeout(settle, 200); clearTimeout(touchTimer); touchTimer = setTimeout(resume, 2000); }, { passive: true });
+  const touchStart = () => { touching = true; clearTimeout(touchTimer); pause(); };
+  // touchcancel fires when a vertical page scroll starts on the cards; without it we would stay paused.
+  const touchEnd = () => { touching = false; clearTimeout(settleTimer); settleTimer = setTimeout(settle, 200); clearTimeout(touchTimer); touchTimer = setTimeout(resume, 2000); };
+  list.addEventListener("touchstart", touchStart, { passive: true });
+  list.addEventListener("touchend", touchEnd, { passive: true });
+  list.addEventListener("touchcancel", touchEnd, { passive: true });
+  // Safety net: never stay paused for more than a few seconds without a mouse or keyboard reason.
+  setInterval(() => { if (touching || !paused) return; if (!section.matches(":hover") && !section.contains(document.activeElement && document.activeElement.matches(":focus-visible") ? document.activeElement : null)) resume(); }, 3000);
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) sync(); }, { threshold: 0.2 }).observe(section);
 })();

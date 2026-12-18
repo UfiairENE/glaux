@@ -1,11 +1,11 @@
-// Light / dark theme. Light is the default. The choice is remembered on this device only.
+// Light / dark theme. Dark is the default. The choice is remembered on this device only.
 // Loaded in the head (no defer) so the right theme is set before the page paints.
 (() => {
   const root = document.documentElement;
   const KEY = "glauxsec-theme";
   let saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  root.dataset.theme = saved === "dark" ? "dark" : "light";
+  root.dataset.theme = saved === "light" ? "light" : "dark";
 
   document.addEventListener("DOMContentLoaded", () => {
     const btn = document.getElementById("theme-toggle");

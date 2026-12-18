@@ -70,6 +70,48 @@ function parsePage(raw) {
   return { meta, body: m[2] };
 }
 
+
+// --- structured data (JSON-LD) for search engines and AI assistants
+const txt = (s) => s.replace(/<!--[\s\S]*?-->/g, "").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/&middot;/g, "·").replace(/&mdash;/g, "—").replace(/&rsquo;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+const linkedinReal = !(config.todo ?? []).includes("linkedin");
+const orgId = `${config.siteUrl}/#org`;
+const serviceList = [];
+{
+  const sv = readFileSync(join(src, "pages", "services.html"), "utf8");
+  for (const m of sv.matchAll(/<li class="svc" id="([\w-]+)">\s*<h3>([\s\S]*?)<\/h3>\s*<ul>([\s\S]*?)<\/ul>/g))
+    serviceList.push({ id: m[1], name: txt(m[2]), bullets: [...m[3].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((x) => txt(x[1])) });
+}
+const orgNode = {
+  "@type": "Organization",
+  "@id": orgId,
+  name: "GlauxSec",
+  url: config.siteUrl + "/",
+  logo: `${config.siteUrl}/android-chrome-512x512.png`,
+  image: `${config.siteUrl}/img/og.png`,
+  email: config.email,
+  slogan: "Setting the standard for security in the cloud and AI era.",
+  description: "GlauxSec is a security firm for applications and AI agents: penetration testing and red teaming, source code audits, managed application security, AI agent security, secure deployment and migration, incident forensics and post-quantum readiness.",
+  areaServed: "Worldwide",
+  knowsAbout: ["Penetration testing", "Red teaming", "Application security", "AI agent security", "AI Detection and Response (AIDR)", "Source code review", "Cloud security", "Digital forensics and incident response", "Post-quantum cryptography"],
+  ...(linkedinReal ? { sameAs: [config.linkedin] } : {}),
+  contactPoint: { "@type": "ContactPoint", contactType: "sales", email: config.email, url: `${config.siteUrl}/contact` },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "GlauxSec security services",
+    itemListElement: serviceList.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: `${config.siteUrl}/services#${s.id}`, provider: { "@id": orgId } } })),
+  },
+};
+function schemaFor(meta, html) {
+  const url = config.siteUrl + (meta.path === "/" ? "/" : meta.path);
+  const graph = [orgNode, { "@type": "WebSite", "@id": `${config.siteUrl}/#website`, url: config.siteUrl + "/", name: "GlauxSec", publisher: { "@id": orgId }, inLanguage: "en" }];
+  graph.push({ "@type": meta.path === "/about" ? "AboutPage" : meta.path === "/contact" ? "ContactPage" : "WebPage", "@id": `${url}#page`, url, name: meta.title, description: meta.description, isPartOf: { "@id": `${config.siteUrl}/#website` }, about: { "@id": orgId }, inLanguage: "en" });
+  if (meta.path !== "/") graph.push({ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: config.siteUrl + "/" }, { "@type": "ListItem", position: 2, name: txt(meta.title.split("|")[0]), item: url }] });
+  const faqs = [...html.matchAll(/<details class="faq-item">\s*<summary>([\s\S]*?)<\/summary>\s*([\s\S]*?)<\/details>/g)].map((m) => ({ "@type": "Question", name: txt(m[1]), acceptedAnswer: { "@type": "Answer", text: txt(m[2]) } }));
+  if (faqs.length) graph.push({ "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: faqs });
+  if (meta.path === "/services") graph.push({ "@type": "ItemList", name: "GlauxSec services", itemListElement: serviceList.map((s, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "Service", name: s.name, url: `${url}#${s.id}`, description: s.bullets.join(". ") + ".", provider: { "@id": orgId }, areaServed: "Worldwide" } })) });
+  return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")}</script>`;
+}
+
 const pages = [];
 for (const f of readdirSync(join(src, "pages")).filter((f) => f.endsWith(".html"))) {
   const { meta, body } = parsePage(readFileSync(join(src, "pages", f), "utf8"));
@@ -80,7 +122,9 @@ for (const f of readdirSync(join(src, "pages")).filter((f) => f.endsWith(".html"
     .map((s) => `<script src="/js/${s}.js" defer></script>`)
     .join("\n");
   const ftr = fill(footer, { year });
+  const bodyFilled = fill(body, {});
   let html = fill(layout, {
+    schema: meta.noindex ? "" : schemaFor(meta, bodyFilled),
     title: meta.title,
     description: meta.description,
     path: meta.path === "/" ? "" : meta.path,
@@ -88,18 +132,18 @@ for (const f of readdirSync(join(src, "pages")).filter((f) => f.endsWith(".html"
     header: hdr,
     footer: ftr,
     scripts: scriptTags,
-    content: fill(body, {}),
+    content: bodyFilled,
   });
   html = html.replace(/\/(css|js)\/[\w-]+\.(css|js)/g, (m) => assetMap[m] ?? m);
   const file = meta.file ?? (meta.path === "/" ? "index.html" : `${meta.path.slice(1)}.html`);
   writeFileSync(join(out, file), html);
-  if (!meta.noindex) pages.push(meta.path);
+  if (!meta.noindex) pages.push({ path: meta.path, mod: statSync(join(src, "pages", f)).mtime.toISOString().slice(0, 10) });
 }
 
 // --- sitemap
 const urls = pages
-  .sort()
-  .map((p) => `  <url><loc>${config.siteUrl}${p === "/" ? "/" : p}</loc><lastmod>${today}</lastmod></url>`)
+  .sort((a, b) => a.path.localeCompare(b.path))
+  .map((p) => `  <url><loc>${config.siteUrl}${p.path === "/" ? "/" : p.path}</loc><lastmod>${p.mod}</lastmod></url>`)
   .join("\n");
 writeFileSync(join(out, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 

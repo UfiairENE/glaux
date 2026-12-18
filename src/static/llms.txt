@@ -1,0 +1,32 @@
+# GlauxSec
+
+> GlauxSec is a security firm for applications and AI agents. We provide penetration testing and red teaming, source code audits, managed application security (AppSec), AI agent security (AI Detection and Response, AIDR), secure deployment and migration, incident forensics and post-quantum readiness. Setting the standard for security in the cloud and AI era.
+
+Contact: contact@glauxsec.com. Work is scoped per engagement; start with the contact form or email.
+
+## Services
+- [Services overview](https://glauxsec.com/services): all eight services with what each covers
+- [Application and Agent Security](https://glauxsec.com/services#app-agent-security): threat modelling, prompt injection, tool misuse, excessive permissions, data leakage
+- [Penetration Testing and Red Teaming](https://glauxsec.com/services#pen-testing): application, API and infrastructure tests; end-to-end red team exercises; ranked findings and a retest
+- [Source Code Audits](https://glauxsec.com/services#code-audits): manual review of critical code paths, secrets, unsafe dependencies, agent code
+- [Managed AppSec](https://glauxsec.com/services#managed-appsec): continuous testing as code changes, triage, developer guidance
+- [Secure Deployment](https://glauxsec.com/services#secure-deployment)
+- [Secure Migration](https://glauxsec.com/services#secure-migration)
+- [Forensics](https://glauxsec.com/services#forensics)
+- [PQC Readiness](https://glauxsec.com/services#pqc-readiness): post-quantum cryptography readiness
+
+## AI agent security
+- [AI agent security and AIDR](https://glauxsec.com/ai-agents): discovering, governing and securing AI systems and agents, runtime security, investigation and response to rogue agents, with FAQs
+
+## Company
+- [About GlauxSec](https://glauxsec.com/about): why we exist, how we work, FAQs
+- [Talk to us](https://glauxsec.com/contact): request an assessment
+
+## Policies
+- [Infosec Policy](https://glauxsec.com/infosec-policy)
+- [Quality Policy](https://glauxsec.com/quality-policy)
+- [Privacy Policy](https://glauxsec.com/privacy)
+- [Terms of Use](https://glauxsec.com/terms-of-use)
+- [Email Policy](https://glauxsec.com/email-policy)
+- [Cookies](https://glauxsec.com/cookies)
+- [Disclaimer](https://glauxsec.com/disclaimer)
